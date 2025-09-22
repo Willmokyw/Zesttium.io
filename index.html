@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zesttium AI - Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #202124;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #1a73e8;
+            font-size: 32px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo p {
+            color: #5f6368;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #3c4043;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.2s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border: 1px solid #1a73e8;
+            box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            font-weight: 500;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1669d9;
+        }
+        
+        .submit-btn:active {
+            background-color: #1557b7;
+        }
+        
+        .required {
+            color: #d93025;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #e6f4ea;
+            color: #137333;
+            padding: 16px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .error-message {
+            display: none;
+            background-color: #fce8e6;
+            color: #c5221f;
+            padding: 16px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e8eaed;
+            text-align: center;
+            color: #5f6368;
+            font-size: 14px;
+        }
+        
+        .contact-info a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Zesttium AI</h1>
+            <p>Professional AI Solutions</p>
+        </div>
+        
+        <p style="margin-bottom: 25px; color: #5f6368;">We're here to help! Please fill out the form below and our support team will get back to you as soon as possible.</p>
+        
+        <form id="support-form" action="https://formspree.io/f/mgvnwpbw" method="POST">
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject <span class="required">*</span></label>
+                <select id="subject" name="subject" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="Technical Issue">Technical Issue</option>
+                    <option value="Billing Inquiry">Billing Inquiry</option>
+                    <option value="Feature Request">Feature Request</option>
+                    <option value="Partnership">Partnership</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message <span class="required">*</span></label>
+                <textarea id="message" name="message" placeholder="Please describe your issue or inquiry in detail..." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Request</button>
+        </form>
+        
+        <div id="success-message" class="success-message">
+            Thank you for contacting us! We've received your message and will get back to you soon.
+        </div>
+        
+        <div id="error-message" class="error-message">
+            There was an error submitting your form. Please try again or contact us directly at Zesttium.Studio@gmail.com.
+        </div>
+        
+        <div class="contact-info">
+            <p>You can also reach us directly at <a href="mailto:Zesttium.Studio@gmail.com">Zesttium.Studio@gmail.com</a></p>
+            <p style="margin-top: 10px;">© 2023 Zesttium Studio. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('support-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    form.style.display = 'none';
+                    document.getElementById('success-message').style.display = 'block';
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('error-message').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
